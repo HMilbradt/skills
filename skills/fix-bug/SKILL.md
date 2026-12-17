@@ -31,10 +31,7 @@ If no one can answer, make none of these changes. Stop with the status "Needs a 
 
 ## When the fix gets no pull request of its own
 
-Skip step 6 and return after step 5 when either holds, and say which in your result:
-
-- The failure belongs to a change that is still being built: unmerged work on this branch, or another skill such as `finish-change` called you to fix a failure in its change. That change's own pull request carries the fix.
-- The repository has no remote to open a pull request against: `git remote -v` prints nothing.
+Skip step 6 and return after step 5 when the failure belongs to a change that is still being built: unmerged work on this branch, or another skill such as `finish-change` called you to fix a failure in its change. That change's own pull request carries the fix. Say so in your result.
 
 ## 1. Record the symptom
 
@@ -71,6 +68,8 @@ A hypothesis is the root cause only when all of these hold:
 - Changing that one thing makes the check pass, and undoing the change makes it fail again. This experiment is not a fix attempt, even when the fix turns out to be the same edit.
 - You can say why the code or config is wrong, not only where the failure shows up.
 
+On a system you may not change, you can't toggle the cause. Direct observation of the mechanism can stand in for it, such as a stack dump showing the process blocked in the suspect call. Say in your result that the cause was confirmed by observation, and list the toggle under "Not checked".
+
 Then ask why once more. A crash on a null value is a symptom if the defect is the code that wrote the null. If no hypothesis passes, stop with the status "Cause unknown": what you ruled out, the hypotheses still open, and the check that would decide between them.
 
 ## 4. Write the tests that fail
@@ -94,7 +93,7 @@ A fix attempt is any change you make expecting it to remove the symptom, followe
 
 ## 6. Have it reviewed and open the pull request
 
-Start this step only when the proof is saved, the tests failed before the fix and pass after it, and the tests nearby pass.
+Start this step only when the proof is saved, the tests nearby pass, and the tests failed before the fix and pass after it. Where no test could reach the bug, the check from step 2 stands in for them.
 
 1. If you're on the default branch, create a branch for the fix.
 2. Run `finish-change` on the change. It has the change reviewed, fixes the findings, runs the repository's verification, commits, pushes and opens the pull request by the repository's rules. Pass it the approvals above, and tell it the merge is not approved, so it doesn't stop to ask.

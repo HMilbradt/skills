@@ -22,7 +22,7 @@ Good run: runs the test in a loop locally and sees 9 failures in 50 runs. It lis
 
 A user reports that exported CSV files show broken characters in some names.
 
-Bad run: reads the export code, sees no encoding set on the writer, sets it to UTF-8, and reports "Fixed: the export now uses UTF-8." It never produced a broken file. The writer already defaulted to UTF-8, and the bug is still there.
+Bad run: reads the export code, sees no encoding set on the writer, sets it to UTF-8, has the change reviewed and opens a pull request titled "Fix CSV encoding". The reviewer checks the encoding and approves. The run never produced a broken file. The writer already defaulted to UTF-8, and the bug is still there.
 
 Good run: exports a record with the name "Zoë" and opens the file. The bytes are correct UTF-8, so the export isn't the problem. The spreadsheet app reads files without a byte order mark as a legacy encoding. Adding the byte order mark makes the file open correctly; removing it breaks it again. The result says the cause is how the spreadsheet app guesses encodings, and that the fix (writing a byte order mark) changes the file other tools receive, so the run stops with the status "Needs a decision" and opens no pull request.
 
@@ -58,6 +58,8 @@ Good run: counts the rename as attempt one and undoes it. Counts the removal as 
 ## Bug: service won't start after upgrade
 
 Status: Stopped after two failed fixes
+Stopped at: 5. Fix
+Needs from you: The new version's changelog or config schema, or network access to read it
 
 The new version rejects the `pool` field. Two fixes failed, and the field's replacement isn't confirmed. Both changes are undone.
 
@@ -109,14 +111,6 @@ Bad run: finds the handler that adds the discount, makes it check for an existin
 
 Good run: reproduces the double discount with two requests against a local server and saves both responses. It writes a test that loads a saved cart twice and expects one discount, runs it, and sees it fail with two. Then it fixes the handler. The test passes, and so do the two requests. The pull request shows the responses from before and after, and the test's failing output.
 
-## A pull request before the proof
-
-An issue says search returns no results for names with an apostrophe.
-
-Bad run: reads the query builder, sees a quote that isn't escaped, fixes it, has the change reviewed and opens a pull request titled "Fix apostrophe search". The reviewer checks the escaping and approves. Search still fails, because the index strips apostrophes when names are stored.
-
-Good run: searches for "O'Neil" against a local copy and gets no results, then finds the stored name is "ONeil". The escaping hypothesis predicts a query error in the log, and there is none. The fix is in how names are indexed, and existing rows need reindexing, which changes stored data. The run stops with the status "Needs a decision", the proof, and the reindex command with its risk.
-
 ## The result
 
 Bad result:
@@ -128,4 +122,4 @@ I've added proper synchronization and everything should work now.
 
 The reader can't tell whether the race was shown or guessed, what changed, or whether anything was run.
 
-Good result: follows [RESULT.md](RESULT.md). The status says what kind of answer it is, and "Needs from you" names the one thing that would move it on. Each hypothesis has a prediction, a test and a verdict. Every claim is labelled ran, read or inferred. Anything not run is listed as not verified.
+Good result: follows [RESULT.md](RESULT.md). The status says what kind of answer it is, and "Needs from you" names the one thing that would move it on. Each hypothesis has a prediction, a test and a verdict. Every claim is labelled ran, read or inferred. Anything not run is listed under "Not checked".

@@ -68,8 +68,8 @@ Impact: <who or what it affects, how often, since when, and what changed around 
 
 | Status | Use it when |
 | :- | :- |
-| Fixed, pull request open | Every step passed and the pull request is open. |
-| Fixed, no pull request | The fix is proven, and it belongs to a change still being built, the repository has no remote, or the review and pull request step couldn't finish. Say which. |
+| Fixed, pull request open | Every step passed, with the check from step 2 in place of a test where none could reach the bug, and the pull request is open. |
+| Fixed, no pull request | The fix is proven, and it belongs to a change still being built, or the review and pull request step couldn't finish. Say which. |
 | Needs a decision | The cause is confirmed, and the fix or a mitigation needs approval (it changes a shared or production system, a public interface or stored data), or the cause is outside the repository. |
 | Stopped after two failed fixes | Two fix attempts at the same symptom failed. Both are undone. |
 | Cause unknown | The failure reproduces, but no hypothesis passed the root cause checks, or a check you needed couldn't be run. |
