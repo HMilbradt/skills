@@ -69,7 +69,7 @@ Find a case that works: another environment, another input, the previous version
 - Prefer a debugger or a REPL to log lines. One breakpoint shows every variable at that moment.
 - Put log lines at the boundaries between components, to find where good data turns bad.
 - Trace a bad value backward to where it was produced, not forward from where it crashed.
-- Mark every temporary log line with one unique string, such as `INVESTIGATE-PROBE`, and search for that string before you finish.
+- Mark every temporary log line with one unique string, such as `FIX-BUG-PROBE`, and search for that string before you finish.
 
 ## Performance problems
 
