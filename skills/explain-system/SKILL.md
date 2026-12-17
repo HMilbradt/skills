@@ -1,6 +1,6 @@
 ---
 name: explain-system
-description: Explain how an existing system, feature or piece of code works, and why it was built that way, in plain words with a diagram where the flow has several steps. Reads the code and its history first, cites where each part lives, and pitches the explanation at the reader's level. Use when asked "how does this work?", "what does this do?", "walk me through X", "why is Y needed?", "what alternatives were rejected?", or to explain it again more simply. For a lasting document, use write-docs. For something broken, use investigate.
+description: Explain how an existing system, feature or piece of code works, and why it was built that way, in plain words with a diagram where the flow has several steps. Reads the code and its history first, cites where each part lives, and pitches the explanation at the reader's level. Use when asked "how does this work?", "what does this do?", "walk me through X", "why is Y needed?", "what alternatives were rejected?", or to explain it again more simply. For a lasting document, use write-docs. For something broken, use fix-bug.
 ---
 
 # Explain a system
