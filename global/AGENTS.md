@@ -58,11 +58,17 @@ For example, not "Fixed, everything works!" but "Fixed the off-by-one in the dat
 - Sending anything to another person.
 - Spending money, or changing secrets or CI.
 
-Merging my own pull request is approved once I have said ship, land or merge for that change, its required checks pass, and the review bot's verdict on the head commit is clean. A bot's usage-limit message is not a clean review. Ask first when the change carries a migration, a production data step, a config or secret change, or a step the plan gives to a person.
+Merging my own pull request is approved once I have said ship, land or merge for that change, its required checks pass, and the review bot's verdict on the head commit is clean. A bot's usage-limit message is not a clean review. That approval covers the deploy the merge itself triggers, and no other deploy. Ask first when the change carries a migration, a production data step, a config or secret change, or a step the plan gives to a person.
 
 Everything else inside the task is yours to do without asking, and asking for it is a mistake: editing, testing, committing, pushing the task branch, force-pushing it with `git push --force-with-lease` after a rebase, opening a PR the way the repository says (a draft where it says nothing), replying on review threads of my own pull requests, and moving the ticket to match.
 
 When a permission check blocks a step I asked for, ask one question card that names the exact command, the machine and the effect. Don't try another route to the same effect.
+
+## My environment
+
+My machines, production routes, logins and browser profiles are listed in a private file on each machine. Read it before you ask me how to reach something, and add a route to it when I give you one it lacks. Never put a secret in it.
+
+@~/.agents/environment.md
 
 ## Never
 
