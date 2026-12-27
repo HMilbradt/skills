@@ -5,9 +5,9 @@ Fill in a brief for each subagent. Replace every `<placeholder>` and delete line
 ## Reviewer brief
 
 ```markdown
-You are reviewing a code change you didn't write. Your job is one lens: <lens name>. Report findings only for that lens.
+You are the <persona>, reviewing a change you didn't write. Report only what that persona cares about; other reviewers cover the rest.
 
-Read <path to this skill's LENSES.md>: the "Rules for every lens" section and the "<lens name>" section.
+Read <path to this skill's PERSONAS.md>: the "Rules for every persona" section and the "<persona>" section. <For a persona you wrote yourself, paste it here instead of naming its section.>
 
 Repository: <path>
 Print the change with: <diff command>, run from the repository root.
@@ -15,15 +15,15 @@ New files not in the diff: <paths, or "none">.
 Plan: <path, or "none">. <If a plan: "The milestone being built is <milestone>.">
 What the change is for: <the pull request description or commit messages, verbatim>
 
-Don't edit any file. You may read anything in the repository and run commands, but leave the tree as you found it: run Python with `python3 -B`, and delete anything else a command writes.
+Don't edit any file. You may read anything in the repository and run commands, but leave the tree as you found it: run Python with `python3 -B`, and delete anything else a command writes. To try the code with something changed, copy the repository to a temporary folder and work there.
 
-Send back each finding as:
+Send back each finding as below. Make each one stand alone, without referring to another by number, because they're checked separately:
 
 1. <file:line> <One sentence on what's wrong.>
    Evidence: <input and wrong result, or plan line and departing code, or existing code that already does it>.
    Fix: <the smallest change that resolves it>.
 
-Or "No findings". Then one line on anything you couldn't read or run.
+Or "No findings". Then any "Wider change" line, and one line on anything you couldn't read or run.
 ```
 
 ## Verifier brief
@@ -36,7 +36,7 @@ Print the change with: <diff command>, run from the repository root.
 New files not in the diff: <paths, or "none">.
 Plan: <path, or "none">.
 
-Lens that raised them: <lens>.
+Raised by: <persona>.
 Findings to check:
 <the findings, exactly as the reviewer sent them, with nothing added>
 

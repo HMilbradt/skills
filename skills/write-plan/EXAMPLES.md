@@ -54,12 +54,12 @@ One pull request. Afterwards a second refund for the same order gets a 409 and m
 
 1. Add `ErrAlreadyRefunded` next to the other errors in `billing/errors.go`, mapped to 409 in `billing/http.go` the way `ErrOrderNotFound` maps to 404.
    Check: `go build ./...` succeeds.
-2. In `handleRefund`, replace the plain read with the conditional update above, before `payments.Refund` is called.
-   Check: existing tests in `go test ./billing` still pass.
-3. On a provider error, reset `refunded_at` to `NULL` in the same function.
-   Check: a new test with a failing fake provider leaves `refunded_at` as `NULL`.
-4. Add the double-request and concurrent-request tests from "Done when".
-   Check: both fail on the code before step 2 and pass after it.
+2. Add the double-request and concurrent-request tests from "Done when".
+   Check: both fail, each with two refunds for one order.
+3. In `handleRefund`, replace the plain read with the conditional update above, before `payments.Refund` is called.
+   Check: both tests from step 2 pass, and so do the existing tests in `go test ./billing`. With this step undone, the two fail again.
+4. Add a test where a failing fake provider must leave `refunded_at` as `NULL`, see it fail, then reset the column on a provider error in the same function.
+   Check: the test passes.
 
 Proof: `go test ./billing` passes from the repository root.
 

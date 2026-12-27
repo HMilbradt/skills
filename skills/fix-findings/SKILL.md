@@ -19,8 +19,8 @@ A fix is where a reviewed change grows: each finding invites a new guard, fallba
 
 Take the findings in the order the review ranked them. For each one:
 
-1. Make the smallest change that resolves it, where the problem is. Start from the finding's "Fix" line and read it against the plan. Where they differ, follow the plan.
-2. For wrong behaviour, add a test that fails before the fix and passes after, unless a test that exists already does. Run it and note the result.
+1. Plan the smallest change that resolves it, where the problem is. Start from the finding's "Fix" line and read it against the plan. Where they differ, follow the plan.
+2. For wrong behaviour, write the test before the fix, unless a test that exists already fails because of the finding. Watch it fail, make the fix and nothing else, and watch it pass. Skip the test only for a fix with no logic of its own, such as framework configuration, and say so.
 3. If two attempts fail, leave the finding, undo the attempts and report it under "Not fixed".
 
 Hold every fix to these rules:

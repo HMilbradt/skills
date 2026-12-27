@@ -123,6 +123,8 @@ Give each removal candidate one verdict:
 
 Rank everything in the report by what it saves against what it costs. Savings are packages removed from the tree, install and bundle size, attack surface, and things people must understand. Costs are files touched, migration risk and how sure the evidence is. Put quick wins first: unused packages, packages that ship but belong in dev, polyfills for features every target has, and duplicates a dedupe merges.
 
+Before you report them, have the Remove, Replace and Consolidate verdicts attacked by a fresh subagent that saw none of your work. Give it the packages, their verdicts and the repository, and this job: find the use that was missed, or the case the replacement handles differently from the package. Check what it found, then correct or drop each verdict that was wrong. If you can't start a subagent, say in your result that nobody else checked them.
+
 ## Your result
 
 ```markdown

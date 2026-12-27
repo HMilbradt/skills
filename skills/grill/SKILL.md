@@ -1,6 +1,6 @@
 ---
 name: grill
-description: Interview the requester about a change before anything is planned or built, until no decision is left to guess, and return the settled decisions. Looks up every fact itself, checks the request against the code first, and asks only what the requester alone can decide, in rounds with a recommended answer for each question. Use before building or planning from a ticket, design link or short request such as "build this", "fix this" or "implement this spec", when a request proposes a fix for a cause nobody has measured, and when asked to "grill me", "ask me questions first" or to stress-test an idea. Asks and records only; it writes no plan (use write-plan) and builds nothing.
+description: Interview the requester about a change before anything is planned or built, until no decision is left to guess, and return the settled decisions. Looks up every fact itself, checks the request against the code first, and asks only what the requester alone can decide, in rounds with a recommended answer for each question. Use before building or planning from a ticket, design link or short request such as "build this", "fix this" or "implement this spec", when a request proposes a fix for a cause nobody has measured, and when asked to "grill me" or "ask me questions first". Asks and records only; it writes no plan (use write-plan) and builds nothing. To have an idea attacked instead of being asked about it, use challenge.
 ---
 
 # Grill
