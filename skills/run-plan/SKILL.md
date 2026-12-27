@@ -30,7 +30,14 @@ Run one milestone at a time. Two milestones built at once conflict in one workin
 3. Read the subagent's result, then check it. The milestone's steps are ticked in the plan's Progress, and `git status --short` shows the changes. If the result says the milestone stopped or needs a decision, go to section 3. A subagent that reports done with nothing changed has not built the milestone: treat that as a stop.
 4. Ship the milestone yourself. Load `finish-change` and run it on this branch with the plan and the milestone number, and with every approval listed at the top of this skill. Don't hand this step to a subagent: `finish-change` starts its own reviewers, and many hosts don't let a subagent start subagents. When the plan has deploy or production steps for this milestone, leave them to step 6, and leave the ticket open until they're done. Skip its opening question and its line about what the run does, because this skill's approvals answer both. Merge the way the repository's rules say, such as a squash merge.
 5. Confirm the merge before you count it. `gh pr view <number> --json state -q .state` prints `MERGED`. If `finish-change` reports the pull request as not ready, or the state is anything else, go to section 3.
-6. Run the plan's deploy or production steps that belong to this milestone, in the plan's order: each step, then its check. If a check fails, run the step's rollback and go to section 3. Tick each in Progress as its check passes, so a resumed run doesn't repeat it. Then mark the milestone's ticket done, unless a deploy or a production check is still left for a person.
+6. Run the plan's deploy or production steps that belong to this milestone. First check out what was merged, because the last fetch was before the merge and a deploy from the working tree would ship the old version:
+
+   ```bash
+   git fetch origin
+   git switch --detach "$(gh pr view <number> --json mergeCommit -q .mergeCommit.oid)"
+   ```
+
+   Then run the steps in the plan's order: each step, then its check. If a check fails, run the step's rollback and go to section 3. Tick each in Progress as its check passes, so a resumed run doesn't repeat it. Then mark the milestone's ticket done, unless a deploy or a production check is still left for a person.
 7. Record the pull request beside the milestone in the plan's Progress, where the plan lives.
 8. Say in one line what merged and what starts next, then start the next milestone without waiting for a reply.
 
