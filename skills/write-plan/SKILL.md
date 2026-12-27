@@ -1,15 +1,13 @@
 ---
 name: write-plan
-description: Plan a software change as a spec that someone with no context could build from, or challenge an existing plan. Asks what only the requester can decide, takes the simplest route, flags when the current design makes the change hard, and keeps the work to one pull request unless a slice has to ship first, with a check for every step. Use when asked to plan, spec or scope a feature, fix, refactor or migration, to write a design doc, to break work into pull requests, or before work that touches more than a few files. Also use for "challenge this plan", "is this overkill?" or "review my design", which returns a review instead of a plan. Writes the plan only; to build it use implement-plan, and to review code use review-change. For a question about how something works or whether it can be done, use explain-system first.
+description: Plan a software change as a spec that someone with no context could build from. Asks what only the requester can decide, takes the simplest route, flags when the current design makes the change hard, and keeps the work to one pull request unless a slice has to ship first, with a check for every step. Use when asked to plan, spec or scope a feature, fix, refactor or migration, to write a design doc, to break work into pull requests, or before work that touches more than a few files. Has fresh subagents attack the plan before returning it. Writes the plan only; to challenge a plan that exists use challenge, to build one use implement-plan, and to review code use review-change. For a question about how something works or whether it can be done, use explain-system first.
 ---
 
 # Write a plan
 
 Write a plan for one software change, save it, have it challenged, and return it. The plan is a change spec: someone with the repository and the plan, and nothing else, can build the change and know when it's done. Don't implement anything.
 
-If you were asked to challenge an existing plan instead, see "Challenge an existing plan" at the end.
-
-## Rules for every plan and review
+## Rules for every plan
 
 - Requirements are what was asked. Anything else isn't a requirement until the requester says so. When a request gives a broad phrase with examples ("make the slow pages faster, like the dashboard"), the examples are the requirement; ask whether the broader reading is wanted. The reverse holds too: never move something the request names, even in passing ("or even updating the colors"), into Follow-ups or out of scope without asking. The requester decides what's cut.
 - Take the simplest route. Reach in this order: change existing code, extend existing code, add a file, add a dependency, add an abstraction. Each step past the second needs a reason tied to the problem. No config flags, plugin points or generality for a future case.
@@ -63,7 +61,7 @@ Return a draft only when nobody can answer, as when you run as a subagent. Then 
 
 Sometimes the change is hard because of how the code is built. Signs: the same edit is needed in several places; a flag or special case has to be threaded through unrelated code; the plan works around an abstraction or data model instead of through it; most steps are about getting around existing code.
 
-If a small edit in each place fixes the problem and you'd recommend leaving the design alone, skip the write-up; a line under Alternatives considered is enough. Otherwise, write up the wider change and ask about it: what in the design causes the difficulty, the change that fixes it, what it would simplify, what it costs, and whether you'd do it first, later or not at all. Plan the simple route until the requester says yes. If they do, the wider change becomes its own milestone ahead of the feature, with existing tests passing before any behaviour changes. Either way, keep the write-up in the plan's "Wider change" section.
+If a small edit in each place fixes the problem and you'd recommend leaving the design alone, skip the write-up; a line under Alternatives considered is enough. Otherwise, write up the wider change and ask about it: what in the design causes the difficulty, the change that fixes it, what it would simplify, what it costs, and whether you'd do it first, later or not at all. Until the requester answers, plan the route you recommend. If that's the wider change, the wider change becomes its own milestone ahead of the feature, with existing tests passing before any behaviour changes. Either way, keep the write-up in the plan's "Wider change" section.
 
 ## Milestones
 
@@ -76,7 +74,7 @@ Start from one milestone. Add a second only when a slice has to ship, or be chec
 - A milestone's steps and checks use only what exists today or what an earlier milestone builds. If one needs a later milestone's piece, move that piece earlier.
 - If nobody knows whether an approach works, make the first milestone a throwaway spike, with what result means keep or discard.
 - Each step is one change with a check. A new test fails before the change and passes after. When the change is itself a check or tool, show it catching a deliberate breakage. Steps are safe to rerun; say how to recover from one that fails halfway.
-- Work that isn't code, such as running a migration on production data, a backfill or switching a flag on, goes right after the milestone that ships its code, under its own heading and Progress item. Give it steps, checks and a rollback, and say who runs it and that it waits for the requester's go-ahead. List every approval the plan needs, such as a merge, a deploy or production access, in one place under that heading, so the requester can grant them in one go. When a milestone only counts as finished once it's released and seen working in production, give that check its own Progress item too, so the milestone can be ticked as built while the release waits. Planning it is your job; running it isn't.
+- Work that isn't code, such as running a migration on production data, a backfill or switching a flag on, goes right after the milestone that ships its code, under its own heading and Progress item. Give it steps, checks and a rollback, so whoever builds the plan can run it. Mark a step as waiting for the requester only when it deletes data, spends money, changes a secret, or needs access or a decision only they have. List those, and the merge, in one place under that heading, so the requester can settle them in one go. When a milestone only counts as finished once it's released and seen working in production, give that check its own Progress item too, so the milestone can be ticked as built while the release waits. Planning it is your job; running it isn't.
 - Prefer a command check to a manual one. A check that needs a running app or a person clicking through says whether it must pass before the pull request merges.
 
 ## Save and challenge
@@ -96,23 +94,17 @@ Start from one milestone. Add a second only when a slice has to ship, or be chec
    It prints `Valid. Wrote .plans/<short-name>.html` and exits 0, or lists each problem as `file:line: problem` and exits 1. Fix every problem and run it again until it passes. Run it again after every later edit to the plan.
 
    The same script has a `serve` mode that shows the page on localhost and reloads it on every save. It's for the requester to run while they watch the plan. Don't start it yourself: a server you start outlives your work or dies with your session. Give the command in your result instead.
-3. Start a subagent with nothing from the conversation. Give it the plan's path, the repository's location, the path to this skill's folder, and this instruction: read `SKILL.md` there and challenge the plan as "Challenge an existing plan" says; change no files. If you can't start a subagent, do the review yourself and say in your result that it wasn't independent.
-4. Apply findings that hold up. Turn down any that add scope or contradict the requester's answers, and log why in the plan's "Decision log". A reviewer asked to find problems always finds something, and applying every finding makes a plan bigger, not better. If a finding changes scope or a significant decision, ask about it.
+3. Run the `challenge` skill on the saved plan, with the requester's answers as what's settled. It sends fresh subagents that never saw this conversation, and returns the objections that survived. If it isn't installed, start one subagent yourself with the plan's path, the repository's location and nothing else, and have it attack the plan against "Rules for every plan". If you can't start subagents, do that yourself and say in your result that it wasn't independent.
+4. Apply the objections that stand, and take the stronger version where it meets every requirement. Turn down any that add scope or contradict the requester's answers, and log why in the plan's "Decision log". Applying every objection makes a plan bigger, not better. If one changes scope or a significant decision, ask about it. Put a "Wider change" it found in the section of that name.
 5. If the requester named another place for the plan, such as an issue, a shared document or a folder in the repository, put the finished plan there as well, laid out the way they asked. Then add a line at the top of the local file that says where the plan lives and that the local file is a copy, so whoever builds it keeps Progress in one place. If you can't write to that place, keep the local file as the plan and say so in your result.
 
-## Challenge an existing plan
-
-Follow [REVIEW.md](REVIEW.md) and return the review as your result. Don't rewrite the plan or start another reviewer. Read [REVIEW-EXAMPLES.md](REVIEW-EXAMPLES.md) before your first review in a session.
-
 ## Your result
-
-For a plan, return this. For a challenge, the review is the result.
 
 ```markdown
 Plan: <path, and the other place it was put if the requester named one>, <ready, or draft because nobody could answer the open questions>
 Page: <path to the HTML page `scripts/plan.mjs` wrote>. To watch it update live: `node <skill>/scripts/plan.mjs serve <plan path>`, with the real paths filled in
 Summary: <two sentences on what's true once this ships and the approach. Then each milestone's title on its own line, with the reason for any milestone after the first, and any step that touches stored data or production>
-Review: <independent, or done by you because no subagent could start>. <What it found, what you applied, what you turned down.>
+Challenge: <independent, or done by you because no subagent could start>. <The verdict, what you applied, what you turned down.>
 Open questions: <each with your recommended answer, or "None">
 Not checked: <what the plan relies on that you couldn't run or read, or "None">
 ```

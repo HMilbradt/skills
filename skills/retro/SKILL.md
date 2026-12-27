@@ -65,6 +65,8 @@ Also look for what to remove. An instruction file is read in every session, so a
 
 Write each suggested change exactly: the file, and the line to add, change or remove. Where the line depends on a choice only the user can make, write your recommended version and name the choice. Don't suggest a fix for something the logs don't show.
 
+Then have the list attacked by a fresh subagent. Give it the suggestions, the moments behind each one and the setup files, and this job: find the suggestion that wouldn't have prevented its moment, that repeats a rule already there, or that costs more than it saves. Drop or correct the ones it's right about. If you can't start a subagent, say so in your result.
+
 ## Your result
 
 Rank by how much user effort the change would save, most first. Stop at about ten.

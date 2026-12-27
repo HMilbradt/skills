@@ -63,6 +63,12 @@ Give the verdict per feature, not per route: a controller or module whose routes
 
 Rank the candidates by what removing them saves (lines, dependencies, things people must understand) and by how sure the verdict is. Removing a surface usually frees a chain behind it: services, tables, jobs, flags and tests. List that chain under the candidate.
 
+## 6. Have the "remove" verdicts attacked
+
+Give the "remove" candidates to fresh subagents that saw none of your searches, grouped by area, and tell them each one is alive until shown otherwise. Their job is to find what still needs it: a caller that builds the name at runtime, another repository, a scheduled job, an old client, a customer. Send the candidates without your evidence, because an agent shown a search repeats it. Check each use they name against your evidence. A use that's real makes the candidate "keep", and a specific one your evidence can't rule out makes it "ask owner". A use nobody can name, such as "some client may still call it", changes nothing when the traffic says otherwise.
+
+If you can't start subagents, say in your result that nobody else checked the verdicts.
+
 ## Your result
 
 ```markdown

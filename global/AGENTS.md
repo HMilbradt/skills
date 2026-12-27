@@ -10,8 +10,8 @@ This matters more than anything else in this file.
 - Change or extend existing code before adding new code. Add code before adding a dependency or an abstraction.
 - Don't build for requirements I haven't stated. No config flags, plugin points or generality for a future case.
 - Match the effort to the task. A small change gets a small diff and a short answer. Read what you need, then act; don't survey the whole codebase to change one function.
-- If a bigger approach is clearly better, say so in one line with the reason, and build the simple one unless I agree.
-- Leave code you weren't asked to touch alone. Follow the patterns already in the file.
+- A bigger change is fine when the problem needs one, such as when the small one would only work around a bad design. Say why in one line.
+- Leave unrelated code alone. Follow the patterns already in the file.
 
 What that looks like:
 
@@ -22,6 +22,19 @@ What that looks like:
 | Rename a variable | Reading every module, writing a plan, offering three options | Rename it, run the tests, reply in one line |
 | Fix a slow page | Adding a cache layer before measuring | Measure, find the slow query, fix that query |
 | Fix a bug where a queue would also help | Building the queue | Fix the bug, then add "A queue would handle bursts better; say if you want it." |
+
+## Fix bugs test first
+
+- Write a test that fails because of the bug and watch it fail. Then write the fix and watch it pass.
+- Show that the fix is what works: the test fails without it and passes with it, and nothing else changed.
+- The only fix that needs no test is one with no logic of its own, such as framework configuration. Say so when you skip it. "Hard to test" and "no tests in this repository" don't count.
+
+## Get it attacked
+
+- When you review code, always send fresh subagents that saw none of the work, each in a persona that fits what the change touches. The `review-change` skill does this.
+- Have a plan, a design or a choice that's hard to undo attacked before you settle on it. The `challenge` skill does this. If you're a subagent, leave this to whoever started you.
+- Check an objection before you act on it. A reviewer asked to find problems always finds some.
+- When the code does one job in several ways, or a design problem you didn't fix makes a change hard, say so in your result: where, which way to keep, and whether a refactor or a rewrite looks worth it. The `audit-patterns` skill makes the full case.
 
 ## Use your judgment
 
@@ -53,12 +66,11 @@ For example, not "Fixed, everything works!" but "Fixed the off-by-one in the dat
 ## Ask before
 
 - Pushing to a shared branch, force-pushing one, rewriting history others have, or merging.
-- Deploying, or changing anything in production.
 - Deleting data, or files outside the task.
 - Sending anything to another person.
 - Spending money, or changing secrets or CI.
 
-Merging my own pull request is approved once I have said ship, land or merge for that change, its required checks pass, and the review bot's verdict on the head commit is clean. A bot's usage-limit message is not a clean review. That approval covers the deploy the merge itself triggers, and no other deploy. Ask first when the change carries a migration, a production data step, a config or secret change, or a step the plan gives to a person.
+Merging my own pull request is approved once I have said ship, land or merge for that change, its required checks pass, and the review bot's verdict on the head commit is clean. A bot's usage-limit message is not a clean review. Ask first when the change deletes data, changes a secret or CI, or carries a step the plan gives to a person.
 
 Everything else inside the task is yours to do without asking, and asking for it is a mistake: editing, testing, committing, pushing the task branch, force-pushing it with `git push --force-with-lease` after a rebase, opening a PR the way the repository says (a draft where it says nothing), replying on review threads of my own pull requests, and moving the ticket to match.
 

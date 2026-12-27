@@ -94,6 +94,7 @@ Write `SKILL.md` for a capable agent that has never seen this task.
 - Give the reason for a rule instead of capitals or stacked "IMPORTANT" and "ALWAYS". A reason lets the agent handle cases the rule didn't list; emphasis makes it over-apply the rule. A rule that must hold every time belongs in a hook or a permission setting, not in prose.
 - Say what to do. Where a prohibition is needed, pair it with the behaviour you want.
 - Teach the method, not the answer to one example. A rule bent to fix one test request makes the skill worse on the next.
+- When the skill's result is a judgement (a review, an audit, a plan, a recommendation), have fresh subagents attack it before it's returned. Give them the thing and the facts, never the reasoning that led to it, and have their objections checked too. An agent rarely finds fault with its own conclusion, and one sent to find fault always finds some.
 - Give a template when the result has a fixed shape. A template is followed more reliably than a description of the format.
 - Use one name for each thing, every time.
 

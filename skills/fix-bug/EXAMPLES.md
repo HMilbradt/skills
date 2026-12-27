@@ -101,7 +101,7 @@ A queue worker in production stopped taking jobs. The request is "get it moving 
 
 Bad run: restarts the worker. Jobs flow again, and the result says "Fixed". The process had been blocked on a payment call with no timeout, so the restart may have run that payment twice, and the worker will block again on the next slow reply.
 
-Good run: saves a stack dump of the stuck process to its own scratch folder, which shows it waiting in the payment call. It reads the code and finds the call has no timeout. It doesn't restart without approval. With no one to answer, the result has the status "Needs a decision", the restart command as a mitigation with its risk (the in-flight payment may be repeated) and the check after it, and the timeout as the fix for the cause.
+Good run: saves a stack dump of the stuck process to its own scratch folder, which shows it waiting in the payment call. It reads the code and finds the call has no timeout. A restart that repeats nothing, it would make now. This one may charge a customer twice, so it asks first. With no one to answer, the result has the status "Needs a decision", the restart command as a mitigation with its risk (the in-flight payment may be repeated) and the check after it, and the timeout as the fix for the cause.
 
 ## A test written after the fix
 
@@ -109,7 +109,17 @@ A discount code applies twice when the cart page is refreshed.
 
 Bad run: finds the handler that adds the discount, makes it check for an existing one, then writes a test for the new check. The test passes. It never failed, so nothing shows it reaches the bug. It builds the cart in memory, and the double discount came from the saved cart being loaded again.
 
-Good run: reproduces the double discount with two requests against a local server and saves both responses. It writes a test that loads a saved cart twice and expects one discount, runs it, and sees it fail with two. Then it fixes the handler. The test passes, and so do the two requests. The pull request shows the responses from before and after, and the test's failing output.
+Good run: reproduces the double discount with two requests against a local server and saves both responses. It writes a test that loads a saved cart twice and expects one discount, runs it, and sees it fail with two. Then it fixes the handler. The test passes, and so do the two requests. It takes the fix out, sees the test fail with two discounts again, and puts it back. The pull request shows the responses from before and after, and the test's failing output.
+
+## "There's no way to test this"
+
+A report's totals are wrong for months with a refund. The repository has no tests, and the sum is worked out inside the page's request handler.
+
+Bad run: corrects the sum, loads the page, sees the right total and writes "no test framework in this repository". The next edit to the handler breaks it again.
+
+Good run: writes a test with the language's built-in runner that starts the server and requests a month with a refund, and sees it fail with the reported total. Then it fixes the sum. Had the handler been impossible to call, it would have moved the sum into its own function first, unchanged.
+
+A fix that really needs no test: the framework's config lists the wrong folder for static files, and every image returns a 404. The fix is one path in that config. The request for an image, failing before and working after, is the check. A test that reads the config and compares the path would only repeat the setting.
 
 ## The result
 

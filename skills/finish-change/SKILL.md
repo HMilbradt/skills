@@ -1,11 +1,11 @@
 ---
 name: finish-change
-description: Take a built change to a pull request that's ready to merge, in one run. Brings the branch up to date, has the change reviewed and the findings fixed, runs the repository's own verification, commits, pushes, opens or updates the pull request, then clears failing checks and open review comments. Asks once at the start for everything it needs approved, the merge included. Use only when asked to finish, ship or land a change, such as "commit and open the PR", "review, fix, push and sign off", "rebase and re-run" or "get this ready to merge". Stops at ready unless the request approved the merge; it never deploys or builds new work.
+description: Take a built change to a pull request that's ready to merge, in one run. Brings the branch up to date, has the change reviewed and the findings fixed, runs the repository's own verification, commits, pushes, opens or updates the pull request, then clears failing checks and open review comments. Asks once at the start for everything it needs approved, the merge included. Use only when asked to finish, ship or land a change, such as "commit and open the PR", "review, fix, push and sign off", "rebase and re-run" or "get this ready to merge". Stops at ready unless the request approved the merge, and builds no new work.
 ---
 
 # Finish a change
 
-Take a change that's built to a pull request that's ready to merge, and return what state it reached. You run the sequence; other skills do the reviewing, fixing and writing. Merge only when the request approved it. Don't deploy or start new work.
+Take a change that's built to a pull request that's ready to merge, and return what state it reached. You run the sequence; other skills do the reviewing, fixing and writing. Merge only when the request approved it. Don't start new work.
 
 "Ready" has one meaning here, and every part must hold for the commit that's pushed: the repository's verification passed on it, its checks pass, and no review comment on it is unanswered. Anything less is reported as not ready, with what remains.
 
@@ -21,7 +21,7 @@ Take a change that's built to a pull request that's ready to merge, and return w
 A run can be cut off partway, by a compaction or a closed session, and picked up by an agent that remembers none of it. So work out where things stand from git, the plan and the pull request, never from memory. Then run the steps in order, skipping each whose result is already there:
 
 - Step 2, when the branch isn't behind the default branch: `git rev-list --count HEAD..origin/<default branch>` prints 0 after a fetch.
-- Step 3, when the plan or the pull request description records a review. A review leaves no trace in git, so step 5 records it. Commits after the reviewed one are fixes from that review or from step 6; don't review them again.
+- Step 3, when the plan or the pull request description records a review. A review leaves no trace in git, so step 5 records it. Commits after the reviewed one are fixes from that review or from step 6; don't review them again. If this conversation holds a review and the code hasn't changed since, except to fix its findings, use it as the first review of step 3 and carry on from fixing what it found.
 - Step 4, when the description says the verification passed on the head commit.
 - Step 5, when a pull request exists and its head is the local commit: `gh pr view --json headRefOid -q .headRefOid` prints the same as `git rev-parse HEAD`.
 
@@ -39,13 +39,13 @@ Do this first. A review and a verification run against a stale base both have to
 
 ## 3. Review and fix
 
-1. Have the change reviewed with the repository's own review skill if it has one, otherwise `review-change`. Give it the plan and the commit range, so edits in the working tree that aren't part of the change aren't reviewed.
+1. Have the change reviewed by fresh subagents in personas that fit it, which is what `review-change` does. If the repository has its own review skill, use that one; if it doesn't send fresh subagents in different personas, run `review-change` as well. Give it the plan and the commit range, so edits in the working tree that aren't part of the change aren't reviewed.
 2. Fix the findings with `fix-findings`, which turns down findings that are wrong or add scope and says why.
 3. Review once more, only what the fixes changed. Fix what that finds. Record in the plan, if there is one, which commit the review covered.
 4. Stop reviewing after the second round. Findings still open go in your result, and so does the fact that the last fixes weren't reviewed. A third round finds a fresh batch of small things every time, and the change never ships.
 5. Commit the fixes. Verification has to run on a commit, so the result can say which commit passed.
 
-If neither a review skill nor subagents are available, review the diff yourself and say in your result that the review wasn't independent.
+If subagents aren't available, review the diff yourself and say in your result that the review wasn't independent.
 
 ## 4. Verify
 
@@ -80,12 +80,10 @@ Never weaken, skip or delete a check to get a pass.
 1. If the pull request is a draft, mark it ready, then run step 6 once more. Review bots often wait for that, and a merge before their review lands their findings unfixed.
 2. Merge only when "Ready" holds for the head commit. Otherwise leave it open and report what remains.
 3. After the merge, close out. A merged change with its ticket open and its servers running gets a second request to tidy up:
-   - Mark the ticket done if the request, the plan or the pull request names one.
+   - Mark the ticket done if the request, the plan or the pull request names one, unless a deploy or a production check is still left for it.
    - Stop the servers and containers this session started, by the process ID or port you recorded, not by a name pattern.
    - Delete the merged local branch when the working tree holds nothing uncommitted. Leave the branch first with `git switch --detach origin/<default branch>`: a worktree can't check out a default branch that another worktree holds.
    - If the change is a milestone of a plan, read the plan and name the next milestone in your result.
-
-   Don't deploy.
 
 ## Your result
 
