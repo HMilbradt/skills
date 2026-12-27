@@ -12,7 +12,7 @@ Two things go wrong without a method. An agent copies whichever pattern it read 
 ## Pick the size of the job
 
 - **Asked for an audit**: run every step on the scope you were given. With no scope, cover the whole repository in step 1 and take the areas with the most evidence through the rest. Say in your result what you covered.
-- **Noticed during another task**: don't stop to audit. Do steps 2 and 4 for the one job in front of you, follow the pattern you'd keep, and put a note in your result: where the ways differ, which one you followed and why, and whether a refactor looks worth it.
+- **Noticed during another task**: don't stop to audit. Do steps 2 and 4 for the one job in front of you, follow the pattern you'd keep, and put a note in your result: where the ways differ, and which one you followed and why. If a refactor looks worth it, say so as a lead nobody has checked, not as a verdict. A verdict takes the full audit, with step 7.
 
 Ask nothing at the start. Which pattern the team wants is a question only when the docs, the history and the code don't settle it. Put it in your result with your recommended answer.
 
